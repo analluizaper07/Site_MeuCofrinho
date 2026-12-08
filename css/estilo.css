@@ -1,0 +1,351 @@
+
+:root {
+    --roxo-escuro: #3B1E54;
+    --roxo: #55305F;
+    --fundo: #F1F1F1;
+    --branco: #FFFFFF;
+}
+
+body {
+    background-color: var(--fundo);
+    font-family: 'Playfair Display', serif;
+    color: var(--roxo-escuro);
+}
+
+/* Cabeçalho/barra de navegação*/
+.topo {
+    background-color: var(--roxo);
+    border-radius: 30px;
+    margin: 20px 0;
+    padding: 0 20px 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.topo .navbar-toggler{
+    color: var(--branco);
+    padding: 0 20px 0 20px;
+    border: 30px;
+    margin-left: auto;
+}
+
+.topo .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.logo {
+    background-color: var(--branco);
+    border-radius: 30px;
+    padding: 8px 28px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--roxo);
+}
+
+.menuNavegacao ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.topo a {
+    color: var(--branco);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.topo a:hover {
+    color: #E2C6F5;
+}
+
+.menuUsuario {
+    display: flex;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.formCadastro {
+    display: flex;
+    flex-direction: column;
+}
+
+.formCadastro input {
+    width: 100%;
+}
+
+/* ---------- Títulos, rótulos e campos ---------- */
+
+#boasVindas {
+    padding: 10px 0 20px 0;
+}
+
+h2, h3, p {
+    font-weight: 700;
+    color: var(--roxo-escuro);
+}
+
+.titulo-pagina {
+    font-size: 1.8rem;
+    margin: 24px 0;
+}
+
+label {
+    font-weight: 700;
+    color: var(--roxo-escuro);
+    margin-bottom: 6px;
+}
+
+.campo,
+.cadastrar input,
+.perfil input {
+    border: 1px solid var(--roxo-escuro);
+    border-radius: 30px;
+    padding: 10px 18px;
+    color: var(--roxo-escuro);
+}
+
+.cadastrar input:focus,
+.perfil input:focus,
+.campo:focus {
+    border-color: var(--roxo-escuro);
+    box-shadow: 0 0 0 0.2rem rgba(59, 30, 84, 0.2);
+}
+
+.caixa-dica {
+    background-color: var(--branco);
+    border: 1px solid var(--roxo-escuro);
+    border-radius: 20px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--roxo-escuro);
+}
+
+.caixa-dica ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.olhoFechado,
+.olhoAberto {
+    width: 24px;
+    cursor: pointer;
+}
+
+.olhoAberto {
+    display: none;
+}
+
+/*Botões*/
+.btn-roxo {
+    background-color: var(--roxo);
+    color: var(--branco);
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 40px;
+}
+
+.btn-roxo-sem-fundo {
+    background-color: var(--branco);
+    color: var(--roxo);
+    font-weight: 700;
+    border: solid 2px var(--roxo);
+    border-radius: 30px;
+    padding: 10px 40px;
+}
+
+.btn-roxo-sem-fundo-excluir {
+    background-color: var(--branco);
+    color: var(--roxo);
+    font-weight: 700;
+    border: solid 2px var(--roxo);
+    border-radius: 30px;
+    padding: 5px 20px;
+}
+
+.btn-roxo:hover,
+.btn-roxo:focus {
+    background-color: var(--roxo-escuro);
+    color: var(--branco);
+}
+
+.btn-roxo-sem-fundo:hover,
+.btn-roxo-sem-fundo:focus {
+    background-color: var(--roxo);
+    color: var(--branco);
+}
+
+/*Cartões da página inicial*/
+.cardsRapidos > div > div,
+.gráficoGastos {
+    background-color: var(--branco);
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cardsRapidos > div > div {
+    min-height: 110px;
+    height: 100%;
+}
+
+.cardsRapidos h3 {
+    font-size: 1.05rem;
+}
+
+.gráficoGastos {
+    min-height: 300px;
+    color: var(--roxo-escuro);
+}
+
+.gastoMensal {
+    color: var(--roxo-escuro);
+}
+
+.gastoAnual {
+    color: var(--roxo-escuro);
+}
+
+.styleGrafico{
+    display: block;
+    box-sizing: border-box;
+    height: 350px;
+    width: 200px
+}
+
+/* Planejamento mensal */
+.cardMes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    background-color: var(--branco);
+    border-radius: 25px;
+    color: var(--roxo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s;
+}
+
+.cardMes:hover {
+    color: var(--roxo);
+    transform: translateY(-4px);
+}
+
+.conteudoMes section {
+    scroll-margin-top: 20px;
+}
+
+.tabelaResponsiva {
+    background-color: var(--branco);
+    border-radius: 25px;
+    padding: 10px;
+    min-height: 350px;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabelaResponsiva table {
+    min-width: 700px;
+    color: var(--roxo);
+}
+
+.tabelaResponsiva th {
+    text-align: center;
+    color: var(--roxo-escuro);
+    border-bottom: 1px solid var(--roxo);
+}
+
+.tabelaResponsiva td,
+.tabelaResponsiva th {
+    border-right: 1px solid var(--roxo-escuro);
+}
+
+.tabelaResponsiva td:last-child,
+.tabelaResponsiva th:last-child {
+    border-right: none;
+}
+
+.tabelaResponsiva input {
+    border: none;
+    width: 100%;
+    background: transparent;
+    outline: none;
+}
+
+.conteinerPrincipal,
+.conteudoMes,
+.conteudoMes > section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.campoCategoria,
+.campoTipo {
+    border: 2px solid var(--roxo-escuro);
+    border-radius: 12px;
+    color: var(--roxo-escuro);
+    font-size: 0.85rem;
+    padding: 2px 6px;
+    width: 100%;
+    background-color: var(--branco);
+}
+
+.botaoSalvar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+
+/*cores categoria*/
+.campoCategoria.casa { background-color: aquamarine; }
+.campoCategoria.alimentacao { background-color: coral; }
+.campoCategoria.saude { background-color: cornflowerblue ; }
+.campoCategoria.planos { background-color: cadetblue; }
+.campoCategoria.comprinhas { background-color: #9B1F72; }
+.campoCategoria.comida { background-color: #14596B; }
+
+/*cores tipos*/
+.campoTipo.fixo { background-color: #E2C6F5; }
+.campoTipo.variavel { background-color: #55305F; }
+.campoTipo.investimento { background-color: #3B1E54; }
+
+
+/*Rodapé*/
+
+footer {
+    margin: 0;
+    text-align: center;
+    padding: 30px 0 30px;
+    font-size: 1rem;
+    color: var(--roxo);
+}
+
+footer h3 {
+    font-size: 1.3rem;
+    padding: 25px 0 0 0;
+}
+
+footer p {
+    font-size: 1em;
+    margin-top: 16px;
+}
+
+/* ---------- Ajustes para celular ---------- */
+@media (max-width: 780px) {
+    .logo h1 { font-size: 1.85rem; }
+    .logo { padding: 8px 20px; }
+    .titulo-pagina { font-size: 1.4rem; }
+    .paddingMes { min-height: 70px; font-size: 1.15rem; }
+    .menuUsuario { padding-bottom: 12px; }
+}

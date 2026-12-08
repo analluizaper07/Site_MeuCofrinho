@@ -1,0 +1,87 @@
+/* Estilos próprios da tela de login (index.html) */
+
+body {
+    background-color: #F1F1F1;
+    font-family: 'Playfair Display', serif;
+}
+
+.cardLogin {
+    padding: 40px;
+    background-color: #FFFFFF;
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo h1 {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0.5em;
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #55305F;
+}
+
+/*.logo img {*/
+/*    display: block;*/
+/*    margin: 0 auto 20px;*/
+/*    max-width: 220px;*/
+/*}*/
+
+.login h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3B1E54;
+}
+
+.login label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #3B1E54;
+}
+
+.login input {
+    border: 1px solid #3B1E54;
+    border-radius: 30px;
+    padding: 15px 20px;
+}
+
+.login input:focus {
+    border-color: #3B1E54;
+    box-shadow: 0 0 0 0.2rem rgba(59, 30, 84, 0.2);
+}
+
+.botaoEntrar {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #55305F;
+    color: #FFFFFF;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 0;
+}
+
+.botaoEntrar:hover {
+    background-color: #3B1E54;
+    color: #FFFFFF;
+}
+
+.cadastrar p {
+    color: #3B1E54;
+}
+
+.cadastrar a {
+    color: #3B1E54;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---------- Ajustes para celular ---------- */
+@media (max-width: 780px) {
+    .logo h1 { font-size: 1.85rem; }
+    .logo { padding: 8px 20px; }
+}

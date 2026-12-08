@@ -1,0 +1,10 @@
+Trabalho
+Disciplina: Desenvolvimento Web
+
+Título do Projeto: Meu Cofrinho
+Equipe: Ana Luíza Pereira
+Descrição de funcionalidades: 
+- Identificação do usuário: Possível criar e logar em uma conta já existente
+- Definição de Regra de Planejamento: Inserção de gastos por data, valor e categoria
+- Definição de Regra de Planejamento (Gasto fixo, Gasto variável e Investimento): Define uma porcentagem para cada área do valor total ganho pelo usuário
+- Gráfico de gasto e Investimento: Um gráfico que mostra O valor gasto e investido mensalmente e anualmente.
