@@ -14,23 +14,21 @@
     <!--link da estilização-->
     <link rel="stylesheet" href="../css/estilo.css">
 
-    <!--Para o Gráfico-->
+    <!--script para o grafico-->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-    <!--Preciso fazer um menu no lado esquerdo, uma barra de navegação em cima e no meio tenho que descidi-->
 
-    <!--Cabeçalho-->
+    <!--cabeçalho-->
     <header class="container">
     <nav class="navbar navbar-expand-md topo">
 
         <!--logo-->
         <div class="logo">
-            <!--Pretendo colocar uma imagem aqui-->
             <h1>Meu Cofrinho</h1>
         </div>
 
-        <!-- Botão que aparece só no celular -->
+        <!--botão que aparece no celular-->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -83,7 +81,7 @@
         </div>
         </div>
         <div class="cardsDetalhados">
-            <div class="gráficoGastos">
+            <div class="gráficoGastos mb-4">
 
                 <div class="menuGrafico d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <h3 id="tituloGrafico" class="tituloGrafico">Gráfico</h3>
@@ -97,17 +95,26 @@
                     </div>
                 </div>
 
-                <!-- Coloca uma mensagem quando o mes de referencia nao tem dados-->
+                <!--Coloca uma mensagem quando o mes de referencia nao tem dados-->
                 <p id="semDados" class="d-none text-center py-5">
                     Sem dados neste período. Adicione gastos em
                     <a href="planejamentoMensal.html">Planejamento Mensal</a>.
                 </p>
 
-                <div id="areaGrafico">
-                    <canvas class="styleGrafico" id="graficoGastos" width="300" height="300" style=" box-sizing: border-box; height: 350px; width: 200px;"></canvas>
-                </div>
-
+                    <div id="areaGrafico">
+                        <canvas id="graficoGastos"></canvas>
+                    </div>
             </div>
+
+            <!--Api externa - Mostra a ultima selic-->
+            <div class="ApiSelic mb-4">
+                <div class="Selic">
+                    <h3>Selic Atual</h3>
+                    <p id="selicAtual"></p>
+                    <small id="selicData"></small>
+                </div>
+            </div>
+
         </div>
     </main>
 

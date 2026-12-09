@@ -1,14 +1,3 @@
-// planejamentoMensal.js - abre um mês por vez, escondendo os outros
-
-/* ==========================================================
-   COMO OS DADOS SÃO GUARDADOS (localStorage)
-   Chave: "gastos_<email de quem está logado>"
-   Valor: { "2026-12": [ {data, nome, descricao, valor, categoria, tipo}, ... ],
-            "2026-11": [ ... ] }
-   O inicio.js lê exatamente esta mesma chave e formato. Se mudar aqui, mude lá!
-   ========================================================== */
-
-// quem está logado (o login grava o e-mail em "sessao"); "visitante" serve para testar
 function emailLogado() {
     try {
         const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
@@ -26,7 +15,7 @@ function lerGastos() {
     }
 }
 
-function chaveMes(ano, mes) {              // mes de 1 a 12 -> "2026-03"
+function chaveMes(ano, mes) {
     return ano + '-' + String(mes).padStart(2, '0');
 }
 
@@ -34,14 +23,13 @@ function gastosDoMes(ano, mes) {
     return lerGastos()[chaveMes(ano, mes)] || [];
 }
 
-// Substitui todos os lançamentos do mês pelos que estão na tabela
+//substitui todos os lançamentos do mês pelos que estão na tabela
 function salvarGastosDoMes(ano, mes, lista) {
     const todos = lerGastos();
     todos[chaveMes(ano, mes)] = lista;
     localStorage.setItem('gastos_' + emailLogado(), JSON.stringify(todos));
 }
 
-// botão Sair: encerra a sessão (o link do botão leva para o login)
 document.getElementById('btnSair')?.addEventListener('click', () => {
     localStorage.removeItem('usuarioLogado');
 });
@@ -102,7 +90,7 @@ function novaLinha(item = {}, mes) {
     campoData.min = ANO + '-' + mm + '-01';
     campoData.max = ANO + '-' + mm + '-' + ultimoDia;
 
-    // preenche com o que veio do localStorage
+    //preenche com o que veio do localStorage
     campoData.value = item.data || '';
     tr.querySelector('.campoNome').value = item.nome || '';
     tr.querySelector('.campoDescricao').value = item.descricao || '';
@@ -114,7 +102,7 @@ function novaLinha(item = {}, mes) {
     return tr;
 }
 
-// A cor do select acompanha a categoria do css
+// A cor das categorias esta no estilo css
 function ligarCor(select) {
     select.addEventListener('change', Cor);
     Cor();
@@ -243,7 +231,6 @@ function mostrarGrade() {
 function sAdiciona(secao){
     secao.classList.add('d-none');
 }
-
 
 secoesMeses.forEach(montarSecao);
 mostrarGrade();

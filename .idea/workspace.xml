@@ -5,7 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1dd1611a-f2b1-4447-91df-977e2e5b9b60" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/css/estilo.css" beforeDir="false" afterPath="$PROJECT_DIR$/css/estilo.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/css/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/css/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/html/cadastro.html" beforeDir="false" afterPath="$PROJECT_DIR$/html/cadastro.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/html/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/html/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/html/inicio.html" beforeDir="false" afterPath="$PROJECT_DIR$/html/inicio.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/html/perfil.html" beforeDir="false" afterPath="$PROJECT_DIR$/html/perfil.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/html/planejamentoMensal.html" beforeDir="false" afterPath="$PROJECT_DIR$/html/planejamentoMensal.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/cadastro.js" beforeDir="false" afterPath="$PROJECT_DIR$/script/cadastro.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/script/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/inicio.js" beforeDir="false" afterPath="$PROJECT_DIR$/script/inicio.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/perfil.js" beforeDir="false" afterPath="$PROJECT_DIR$/script/perfil.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/planejamentoMensal.js" beforeDir="false" afterPath="$PROJECT_DIR$/script/planejamentoMensal.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +41,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
@@ -57,7 +70,8 @@
       <updated>1796694614410</updated>
       <workItem from="1796694616058" duration="4456000" />
       <workItem from="1796728202807" duration="3330000" />
-      <workItem from="1796731768850" duration="2089000" />
+      <workItem from="1796731768850" duration="2667000" />
+      <workItem from="1796815814313" duration="7859000" />
     </task>
     <servers />
   </component>

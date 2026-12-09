@@ -5,6 +5,7 @@ function entrar() {
         const senha = document.getElementById("senha").value;
         const mensagem = document.getElementById("mensagem");
 
+        //ve se preencheu os campos
         if (!email || !senha) {
             mensagem.textContent = "Preencha email e senha.";
             return;
@@ -19,11 +20,7 @@ function entrar() {
         return;
     }
 
-    // Salva apenas a sessão ativa sem apagar a lista de usuarios cadastrados
+    //salva a sessão ativa sem apagar a lista de usuarios cadastrados
     localStorage.setItem("usuarioLogado", JSON.stringify(usuario));
-
-    //mensagem.textContent = "Bem-vindo " + usuario.nome;
-
     window.location.href = "inicio.html";
-
 }

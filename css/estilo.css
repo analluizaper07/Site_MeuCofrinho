@@ -1,4 +1,4 @@
-
+/*utilizando o root para declarar variaveis globais colocar as cores do site*/
 :root {
     --roxo-escuro: #3B1E54;
     --roxo: #55305F;
@@ -33,6 +33,7 @@ body {
     filter: invert(1);
 }
 
+/*card do logo*/
 .logo {
     background-color: var(--branco);
     border-radius: 30px;
@@ -77,8 +78,7 @@ body {
     width: 100%;
 }
 
-/* ---------- Títulos, rótulos e campos ---------- */
-
+/*Titulos e campos*/
 #boasVindas {
     padding: 10px 0 20px 0;
 }
@@ -115,7 +115,7 @@ label {
     box-shadow: 0 0 0 0.2rem rgba(59, 30, 84, 0.2);
 }
 
-.caixa-dica {
+.requesitosSenha {
     background-color: var(--branco);
     border: 1px solid var(--roxo-escuro);
     border-radius: 20px;
@@ -125,19 +125,9 @@ label {
     color: var(--roxo-escuro);
 }
 
-.caixa-dica ul {
+.requesitosSenha ul {
     margin: 0;
     padding-left: 18px;
-}
-
-.olhoFechado,
-.olhoAberto {
-    width: 24px;
-    cursor: pointer;
-}
-
-.olhoAberto {
-    display: none;
 }
 
 /*Botões*/
@@ -180,7 +170,7 @@ label {
     color: var(--branco);
 }
 
-/*Cartões da página inicial*/
+/*Cards da página inicial*/
 .cardsRapidos > div > div,
 .gráficoGastos {
     background-color: var(--branco);
@@ -211,11 +201,22 @@ label {
     color: var(--roxo-escuro);
 }
 
-.styleGrafico{
-    display: block;
-    box-sizing: border-box;
+#areaGrafico {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
     height: 350px;
-    width: 200px
+    margin: 0 auto;
+}
+
+/*Card para colocar a ultima taxa selic*/
+.ApiSelic{
+    background-color: var(--branco);
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: 16px;
 }
 
 /* Planejamento mensal */
@@ -243,7 +244,7 @@ label {
     scroll-margin-top: 20px;
 }
 
-.tabelaResponsiva {
+.tabelaMes {
     background-color: var(--branco);
     border-radius: 25px;
     padding: 10px;
@@ -253,28 +254,28 @@ label {
     -webkit-overflow-scrolling: touch;
 }
 
-.tabelaResponsiva table {
+.tabelaMes table {
     min-width: 700px;
     color: var(--roxo);
 }
 
-.tabelaResponsiva th {
+.tabelaMes th {
     text-align: center;
     color: var(--roxo-escuro);
     border-bottom: 1px solid var(--roxo);
 }
 
-.tabelaResponsiva td,
-.tabelaResponsiva th {
+.tabelaMes td,
+.tabelaMes th {
     border-right: 1px solid var(--roxo-escuro);
 }
 
-.tabelaResponsiva td:last-child,
-.tabelaResponsiva th:last-child {
+.tabelaMes td:last-child,
+.tabelaMes th:last-child {
     border-right: none;
 }
 
-.tabelaResponsiva input {
+.tabelaMes input {
     border: none;
     width: 100%;
     background: transparent;
@@ -306,23 +307,19 @@ label {
     padding: 30px;
 }
 
-
 /*cores categoria*/
-.campoCategoria.casa { background-color: aquamarine; }
-.campoCategoria.alimentacao { background-color: coral; }
-.campoCategoria.saude { background-color: cornflowerblue ; }
-.campoCategoria.planos { background-color: cadetblue; }
-.campoCategoria.comprinhas { background-color: #9B1F72; }
-.campoCategoria.comida { background-color: #14596B; }
+.campoCategoria.casa { background-color: #E6E6FA; }
+.campoCategoria.alimentacao { background-color: #D8BFD8; }
+.campoCategoria.saude { background-color: #DDA0DD; }
+.campoCategoria.planos { background-color: #E2C6F5; }
+.campoCategoria.comprinhas { background-color: #EE82EE; }
 
 /*cores tipos*/
 .campoTipo.fixo { background-color: #E2C6F5; }
 .campoTipo.variavel { background-color: #55305F; }
 .campoTipo.investimento { background-color: #3B1E54; }
 
-
 /*Rodapé*/
-
 footer {
     margin: 0;
     text-align: center;
@@ -341,7 +338,7 @@ footer p {
     margin-top: 16px;
 }
 
-/* ---------- Ajustes para celular ---------- */
+/*Alguns ajustes para ficar responsivo para o celular*/
 @media (max-width: 780px) {
     .logo h1 { font-size: 1.85rem; }
     .logo { padding: 8px 20px; }

@@ -22,7 +22,7 @@
         <h1>Meu Cofrinho</h1>
         </div>
 
-        <!-- Botão que aparece só no celular -->
+        <!--botão que aparece no celular-->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -46,11 +46,10 @@
     <main class="container px-md-4">
         <h2 id="tituloPagina" class="titulo-pagina">Planejamento Mensal</h2>
 
-        <!--Cada mes seria um padding que abre o usuario pode mexer-->
-        <!--Fazendo tudo na mesma pagina inves de criar 12 arquivos, fica melhor-->
+        <!--cada mes é um card que abre o usuario pode mexer-->
         <div class="conteinerPrincipal">
 
-            <!-- Menu com os Banners dos Meses (2 por linha no celular, 4 no computador) -->
+            <!--menu com os cards dos meses-->
             <aside id="gradeMeses" class="menu-meses row row-cols-2 row-cols-md-4 g-3 g-md-4 mb-5">
                 <div class="col"><a href="#janeiro" class="cardMes"><span>Janeiro</span></a></div>
                 <div class="col"><a href="#fevereiro" class="cardMes"><span>Fevereiro</span></a></div>
@@ -66,8 +65,7 @@
                 <div class="col"><a href="#dezembro" class="cardMes"><span>Dezembro</span></a></div>
             </aside>
 
-            <!-- Painel Central onde as informações do mês aparecem, cada mes tera uma tabela que podera ser adicionado
-            a partir da tabela, tera um mecanismo de ao clicar em um mes os outros somem -->
+            <!--ficara o contudo do mes quando abrirem -->
             <div class="conteudoMes">
                 <section id="janeiro" class="mb-5 d-none"></section>
                 <section id="fevereiro" class="mb-5 d-none"></section>
@@ -85,7 +83,7 @@
         </div>
     </main>
 
-    <!-- Modelo que o script copia para dentro de cada mês -->
+    <!--modelo que o script copia para dentro de cada mês e mostra -->
     <template id="mesReferencia">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 class="tituloMes m-0"></h2>
@@ -95,8 +93,8 @@
             </div>
         </div>
 
-        <!-- tabelaResponsiva no celular a tabela rola para o lado -->
-        <div class="tabelaResponsiva">
+        <!--tabelaResponsiva no celular a tabela rola para o lado-->
+        <div class="tabelaMes">
             <table class="table align-middle mb-0">
                 <thead>
                     <tr>

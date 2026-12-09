@@ -1,13 +1,10 @@
-
 const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
     "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 
-//tipos de acordo com o scards
 const TIPOS = { fixo: "Gastos Fixos", variavel: "Gastos Variáveis", investimento: "Investimento" };
 
-// quem está logado (o login grava o e-mail em "sessao"); "visitante" serve para testar
 function emailLogado() {
-    //try catch para excecoes
+    //try catch para tratar erros em tempo de execução
     try {
         const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
         return (usuario && usuario.email) || 'visitante';
@@ -16,7 +13,7 @@ function emailLogado() {
     }
 }
 
-// primeiro nome de quem está logado
+//primeiro nome de quem está logado
 function nomeLogado() {
     try {
         const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
@@ -39,7 +36,7 @@ function gastosDoMes(ano, mes) {
     return lerGastos()[ano + "-" + String(mes).padStart(2, "0")] || [];
 }
 
-// junta todos os 12 meses do ano numa lista
+//junta todos os 12 meses do ano numa lista
 function gastosDoAno(ano) {
     const todos = lerGastos();
     return Object.keys(todos)
@@ -67,6 +64,7 @@ document.getElementById("btnSair")?.addEventListener("click", function () {
 });
 
 const ANO = new Date().getFullYear();
+
 // fixo, variável, investimento
 const CORES = ["#E2C6F5", "#55305F", "#3B1E54"];
 
@@ -103,7 +101,7 @@ function atualizarCards() {
     const mensal = somarPorTipo(gastosDoMes(ANO, mes));
     const anual  = somarPorTipo(gastosDoAno(ANO));
 
-    // Gasto = fixo + variável | Investimento = só investimento
+    //gasto = fixo + variável e investimento
     document.getElementById("valorGastoMensal").textContent =
         formatarReal(mensal.fixo + mensal.variavel);
     document.getElementById("valorGastoAnual").textContent =
@@ -114,7 +112,7 @@ function atualizarCards() {
         formatarReal(anual.investimento);
 }
 
-//gráfico
+//grafico
 function atualizarGrafico() {
     const mes = Number(document.getElementById("selectMes").value);
 
@@ -123,12 +121,13 @@ function atualizarGrafico() {
     const valores = [total.fixo, total.variavel, total.investimento];
     const soma = valores.reduce((a, b) => a + b, 0);
 
+    //coloca o mes escolhido
     document.getElementById("tituloGrafico").textContent =
         "Gráfico de " + MESES[mes - 1];
 
-    atualizarCards(); // o card mensal acompanha o mês escolhido
+    atualizarCards();
 
-    //se nao foram adicionados mostra uma mensagem e nao o gráfico vazio
+    //se nao foram adicionados dados mostra a mensagem
     const vazio = (soma === 0);
     document.getElementById("semDados").classList.toggle("d-none", !vazio);
     document.getElementById("areaGrafico").classList.toggle("d-none", vazio);
@@ -148,6 +147,7 @@ function atualizarGrafico() {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: { position: "right" },
                     tooltip: {
@@ -165,10 +165,53 @@ function atualizarGrafico() {
     }
 }
 
-// se a página voltou do cache do navegador, atualiza os valores
+//so atualiza
 window.addEventListener('pageshow', function (evento) {
     if (evento.persisted) {
         atualizarCards();
         atualizarGrafico();
     }
 });
+
+//Utilizando um serviço de Api - pega do banco central o valor da selic
+
+//funcao converte a data para o formato que a API espera, exemplo "02/12/2026"
+    function dataParaAPI(data) {
+        return String(data.getDate()).padStart(2, "0") + "/" +
+            String(data.getMonth() + 1).padStart(2, "0") + "/" + data.getFullYear();
+    }
+
+    async function carregarSelic() {
+        const campo = document.getElementById("selicAtual");
+        //se a pagina nao tem o card ignora
+        if (!campo) return;
+
+        //ultima Selic cadastrada
+        const fim = new Date();
+        const inicio = new Date();
+        inicio.setDate(inicio.getDate() - 30);
+        const url = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json" +
+            "&dataInicial=" + dataParaAPI(inicio) + "&dataFinal=" + dataParaAPI(fim);
+
+        //para tratar erros em tempo de execução
+        try {
+            const resposta = await fetch(url);
+
+            if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+
+            const dados = await resposta.json();
+            //data:08/12/2026 e valor:14.50
+            const ultimo = dados[dados.length - 1];
+            const taxa = Number(String(ultimo.valor).replace(",", "."));
+
+            campo.textContent = taxa.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "% a.a.";
+            const dataEl = document.getElementById("selicData");
+
+            if (dataEl) dataEl.textContent = "Atualizada em " + ultimo.data;
+        } catch (erro) {
+            campo.textContent = "Indisponível no momento";
+            console.error("Erro ao buscar a Selic:", erro);
+        }
+    }
+
+    carregarSelic();
